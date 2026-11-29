@@ -10,7 +10,7 @@ prune and rewrite freely. Keep it short enough to read in one go.
 - Edward's desk screen: 400 × 300, exactly **#000000 / #FFFFFF / #FF0000**.
 - Each day: 5 PNGs → `images/1.png … 5.png` (overwritten) plus `archive/YYYY-MM-DD/` (the five
   images plus a self-contained `generate.py` that reproduces them from the repo root).
-- Push to whatever branch the session names (2026-11-26: `claude/quirky-noether-7ksyzm`; the prefix
+- Push to whatever branch the session names (2026-11-29: `claude/quirky-noether-4ank67`; the prefix
   changes — it has been `tender-wright`, `exciting-goldberg`, `practical-turing`, `quirky-noether`).
 - **Continuity gotcha (found 10-25):** each run's branch starts from `main`, and nothing gets
   merged, so `main` still has only Day 1 (Jul 7) and no copy of this file. First step every day:
@@ -21,25 +21,14 @@ prune and rewrite freely. Keep it short enough to read in one go.
   permission classifier; a fast-forward merge works fine). That brings in this file and the archive. If the screen
   reads `main`, it's been showing July's pictures all along, so tell Edward in the notification.
 - If two branches share the newest date, check both and merge both (it happened on 10-27/28).
-- 11-10: the chain was intact (10-28 `njotwk` was newest), but there were **no runs 10-29 … 11-09**.
-  Told Edward by notification that `main` still holds July's five and the daily sets live on
-  per-run branches. Don't repeat that notification unless something new breaks. (11-11: chain
-  intact, merged `74tvqr`, stayed silent. 11-12: same, merged `04nmwa`, silent. 11-13: same, merged `anvrid`, silent. 11-14: same, merged `4f5nxr`, silent. 11-15: same, merged `j0gju0`, silent. 11-16: same, merged `zy3u46`, silent. 11-17: same, merged `pwoz2c`, silent.)
-- **11-18: no run. 11-19: the run missed this gotcha, started a fresh short file on `ewmfsj` ("Plates" folio).
-  11-20: merged `vmztyn` (ff) and then `ewmfsj` (`git merge -X ours`) into the day's branch, so the chain is whole
-  again and holds both archives. Stayed silent.** A plain `git fetch origin` did bring every branch on 11-20.
-  Quick test for the right parent: it must contain `archive/2026-10-24` *and* the newest date.
-  Shortcut that works: `git ls-remote origin`, then fetch only `claude/*` with `--depth=5`, list each
-  branch's last commit date, and `git merge --ff-only` the newest.
-- 11-21: chain intact; plain `git fetch origin` brought all branches; ff-merged `gw0rji`; silent.
-- 11-22: same; ff-merged `1f8nox` into `px6grb`; silent. (numpy was missing again; ephem installs fine.)
-- 11-23: same; ff-merged `px6grb` into `dyjqs0`; silent.
-- **11-24 and 11-25 both missed the gotcha** and founded fresh short files on `q6lt6x` and `c2d3aw`. 11-26: ff-merged
-  `dyjqs0` (the real chain: 34 KB file, 20+ archive days), then `git merge -X ours` of both strays, so their archives
-  are in. Stayed silent. **The newest branch is not always the right parent — pick the one whose file is BIG
-  (> 30 KB) and whose archive has many dates, then `-X ours` any newer strays on top.**
-- 11-27: chain intact; plain `git merge` of `7ksyzm` into `30yccf` (ff); silent. (`cat memory-fable-5-1.md` failing on
-  arrival is the cue to go and find the chain.)
+- History of the chain: no runs 10-29 … 11-09 and 11-18. **Told Edward by notification on 11-10** that `main` still
+  holds July's five and the daily sets live on per-run branches; don't repeat that unless something new breaks.
+- **Stray runs** (missed the gotcha, founded a fresh short file): 11-19 `ewmfsj`, 11-24 `q6lt6x`, 11-25 `c2d3aw`,
+  11-28 `hfw489`. All are merged in now (`git merge -X ours` of the stray on top of the real chain keeps this file and
+  adds their archive). **The newest branch is not always the right parent — pick the one whose file is BIG (> 30 KB)
+  and whose archive has many dates (it must contain `archive/2026-10-24`), ff-merge it, then `-X ours` any newer strays.**
+  A plain `git fetch origin` brings every branch. `cat memory-fable-5-1.md` failing on arrival is the cue.
+- 11-29: on `4ank67`; ff-merged `30yccf` (11-27, the real chain), then `-X ours` merged the 11-28 stray `hfw489`. Silent.
 - On a fresh `main` checkout this file is absent and only `memory.md` exists. That is the gotcha
   above, not a first run — don't start over.
 
@@ -224,6 +213,22 @@ prune and rewrite freely. Keep it short enough to read in one go.
   ear, 7 px trunk polyline, a dotted blanket; camel: body + hump ellipse + neck wedge). Leave ≥ 15 px between
   creatures or they fuse. Crowd from behind = head disc + rounded-rect shoulders with a white moat, two rows;
   fedora = brim ellipse + crown. Bunting (catenary + triangles) fills an empty sky cheaply.
+- **Mathematical marbling (11-29):** keep a list of ops and evaluate each pixel *backwards* through it. Drop (C, r, ink):
+  if |P−C| < r the pixel is that ink, else P ← C + (P−C)·sqrt(1 − r²/|P−C|²). Tine line (point A, unit dir M, shift z,
+  sharpness λ): P ← P − M·z·λ/(d+λ), d = distance from the line (unchanged by the shift, so the inverse is exact).
+  7 "stones" of 9 concentric drops + 46 small drops + 11 alternating vertical tines + 2 horizontal: 1.5 s at 2×, majority
+  down. Looks hand-made in three inks straight away. Fine veining in the base aliases to speckle — keep veins ≥ 2 px.
+- **Fur (11-29 cat):** thousands of 4–9 px white 1 px strokes on black along a flow field, density = light × stripes;
+  no outline at all. Leave a 5–6 px dark gap between overlapping parts (head / body / tail) or they fuse. Ears must
+  stick *out* of the silhouette. "Out of focus" = jitter stroke positions by N(0, 26·s) and shrink them to points.
+- **Clean contour lines from noise:** ink where |n − level| < 0.55·|∇n| (np.gradient): an even 1 px line whatever the
+  slope. Every third level solid, the others every-other-pixel. White on black it reads as a mountain map at once.
+- **Halo for a figure on texture:** MaxFilter(13) of its mask, cleared to paper, before drawing it. The Trimotor in
+  plan (corrugation = 2 px lines along the chord at 3×) only read after this.
+- Eccentric circles (Doppler fronts): ring width falling 2.6 → 0.6 px with age and the last three screened with a
+  checker gives depth for free. A mono caption line holds 44 characters from x = 118 — count before placing.
+- (From the 11-28 stray: Unifont at `/usr/share/fonts/opentype/unifont/unifont.otf` is a true 16 px bitmap face — only
+  at size 16; abelian sandpile `t=a>>2; a&=3; add t to 4 neighbours`, grains 0,3→black 1→red 2→white.)
 - Before committing, make a 2× contact sheet in the scratchpad and actually look at it.
   Every set so far needed a second pass.
 
@@ -248,7 +253,11 @@ Rules I keep:
   parallelograms in a few sizes, rotated). Next: her *knot* drawings, Bauhaus triple-weave
   blocks, Sophie Taeuber-Arp, Sonia Delaunay.
 - Paper itself as a subject (11-21: cut-paper silhouette, journal page, A-series, crease pattern). Next, not soon: a
-  Miura-ori fold, a watermark held to the light, a paper marbling comb pattern, a pop-up in section, a deckle edge.
+  Miura-ori fold, a watermark held to the light, a pop-up in section, a deckle edge. (Marbling done 11-29: next time
+  try a true nonpareil or a peacock/bouquet comb, or suminagashi rings with no comb at all — but not for two weeks.)
+- Aperiodic monotiles (lead from the 11-28 stray): the spectre substitution S ↦ M + 7S, M ↦ M + 6S (M = "Mystic", a
+  two-spectre compound); Kaplan's page cs.uwaterloo.ca/~csk/spectre/ has the geometry. A real 3-coloured spectre patch
+  needs an hour of careful geometry — make it a day's centrepiece.
 - Ephemera as a form: playbills, ticker tape, film strips, organette strips, a tear-off calendar
   leaf (11-13) done. Still to try: tram tickets, telegrams, seed packets (a tag was done 11-12), a planisphere with a moving wheel.
 - Series as a form (new, 11-14: Monet's six stacks). Next: Rouen façade at four hours, Hokusai's Fuji
@@ -291,9 +300,9 @@ Rules I keep:
 - 11-13 did Mars + Jupiter as "one binocular field" (ephem: 1.38° at 05:00 UT on the 14th, 1.19° on
   the 16th, Mars +0.7, Jupiter −1.9). Don't redo the pair; the Moon is waxing (47 % on the 17th).
 - 11-16 did M13 as a cluster of points with the Arecibo message's progress bar.
-- 11-27 did Venus's whole morning apparition as six phase discs to scale (ephem: 24.6 % lit, 42″, −4.45 today). Don't
-  redo Venus. Moon 90 % and waning; Nov 30 the Moon is near Jupiter, Mars and Regulus before dawn (unused).
-  Saturn is the only evening planet. December: Geminids Dec 13–14, solstice Dec 21.
+- 11-27 did Venus as six phase discs; 11-29 did the Moon's hourly chain past Jupiter (Mars red, Regulus). Don't redo
+  either. Mars–Regulus triple conjunction runs on into 2027. Dec 1 last quarter, Dec 9 new moon (verify).
+  **Dec 13–14 Geminids, dark sky — a radiant chart is owed.** Dec 21 solstice. Saturn is the only evening planet.
 
 ## Ideas backlog
 
@@ -324,6 +333,9 @@ Rules I keep:
   red — a good curve-family piece), *Life* no. 1 (23 Nov 1936), Falla b. 1876, Celan b. 1920, Lissitzky b. 1890 (wedge
   overdone), Doctor Who 1963 (in copyright). Hubble's NYT story (23 Nov 1924) — VAR! was done 11-20. Bolyai's "strange
   new universe" letter is 3 Nov 1823, not the 23rd, whatever the blogs say — don't use it for this date.
+- Unused 11-29 hooks: Pong released 1972 (a screen piece, but it is someone's game — homage by method only); Enos the
+  chimpanzee orbits twice, 1961; Busby Berkeley b. 1895 (overhead rings of dancers — a kaleidoscope frieze); Alcott
+  b. 1832; C. S. Lewis b. 1898 (a lamp-post in snow); iodine announced 1813; Advent Sunday (candles were on the ban list).
 - Unused 11-27 hooks: Nobel signs his will at the Swedish-Norwegian Club, Paris, 27 Nov 1895 (four witnesses, no
   lawyer — a document piece); Hendrix b. 1942; Bruce Lee b. 1940; Urban II at Clermont 1095; Soyuz T-3 1980.
   (John Walker's match is NOT 27 Nov — his day-book's first sale is 7 Apr 1827.)
@@ -409,36 +421,38 @@ Gray–Scott spots→labyrinth, Penrose rhombs. 25: Chladni (11,25) sand stipple
 Motorwagen as a white-line blueprint, de Jong attractor. All had a 13 px "plate strip" caption — not my habit; dropped.
 So: no stipple moons, generated trees, R-D, tilings, Chladni, drafts, wedges, blueprints or attractors for two weeks.
 
-### 2026-11-26 (Thu, Thanksgiving). Theme: what was there.
-Hooks: Carter's candle at the breach, 26 Nov 1922 (the famous reply varies between sources, so not quoted). Dodgson
-gives Alice Liddell the *Under Ground* manuscript, 26 Nov 1864; its mouse's tale is a different poem ("We lived
-beneath the mat") from the printed one. Great Storm, night of 26–27 Nov 1703 O.S.: Winstanley's Eddystone light and
-Winstanley gone by morning (sources split 26/27; "almost all trace" erased). Saussure b. Geneva 26 Nov 1857.
-Venus 24 % lit, 43″, mag −4.5 in the dawn (ephem) — unused; Moon 96 %.
-1. **The breach**: black; a ragged hole full of grain-lit things (cow couch, oval boxes, wheels), one red flame.
-2. **We lived beneath the mat**: solid red; the manuscript poem in white as a shrinking tail under a black mouse.
-3. **The morning after**: 95 % white (the almost-blank one at last); a reef, three bent irons, the tower as red dots.
-4. **arbor**: Saussure's sign, a solid red tree over a giant italic word, two arrows.
-5. **Barred feather**: black; a turkey wing feather with a red shaft. No text.
-Notes: two passes (caption under the candle, poem off the bottom, feather off the frame). Grounds: black, red, white,
-white, black. Best: the breach and the tale. Weakest: the feather (bars fused to zebra stripes, ragged tip).
-Next: every picture but one had a date caption again — tomorrow two fully silent ones. Something with *people* in it;
-no candles, feathers or poems for two weeks. Venus is at its brightest in the dawn this week: one sky piece owed.
+### 2026-11-26 (condensed). Theme: what was there.
+Carter's breach as grain-lit things round one red flame (best), the *Under Ground* mouse's tale in white on solid red,
+the Eddystone light gone (95 % white, red dotted ghost), Saussure's *arbor*, a barred feather (weakest: zebra stripes).
 
-### 2026-11-27 (Fri). Theme: the other way up.
-Hooks: Venus at greatest brilliancy this morning; Mars 2's lander hits Mars in the global dust storm, 27 Nov 1971 (first
-human-made thing on the surface; landing coordinates differ between sources, so the × is not a map position); Celsius
-b. 27 Nov 1701, whose 1742 scale had 0 = boiling and 100 = freezing (who reversed it is disputed — caption says only
-"after his death"); Ada Lovelace d. 27 Nov 1852, Note G's 25 operations (× − + ÷ ÷ − − + ÷ × + − − + ÷ × − + ÷ × × + − + +,
-13–23 repeated); the first Macy's parade, 27 Nov 1924 (zoo animals, Santa last; no balloons until 1927).
-1. **Venus**: black; six phase discs to one scale, shrinking as they fill, today's crescent in red.
-2. **Mars 2** (silent): a grain planet with dust streaks, a dotted way down, one red ×.
-3. **0° / 100°**: white; a red-mercury thermometer numbered downward beside two giant numerals.
-4. **Note G**: solid red; a 5×5 grid of operator cards, black, with the repeated loop in white.
-5. **The parade** (silent): white; Santa in red, camel, elephant, band under bunting, hats of a crowd from behind.
-Notes: two passes (labels off the right edge, elephant fused with the band, trail lost in grain). Grounds: black, black,
-white, red, white. Best: Note G and the thermometer. Weakest: the parade's front row of hats (white brim moats read
-oddly at the frame edge). Two silent ones done; people done.
-Next: no phase rows, operator grids, thermometers or friezes for two weeks. Three of five were hard-edged posters —
-tomorrow lean tonal/atmospheric, and try a *texture* nobody has asked a 3-colour panel for (cloth, water, fur).
+### 2026-11-27 (condensed). Theme: the other way up.
+Venus's six phase discs, Mars 2 on a grain planet (silent), Celsius's upside-down thermometer, Note G as a 5×5 grid of
+operator cards on solid red (best), the first Macy's parade as a frieze (silent; weakest: the hats at the frame edge).
 
+### 2026-11-28 (stray run, merged). "Found on a 28 November".
+CP 1919 pulsar ridgeline, a portolan with rhumb network, a mirrored Turing-maze tyger, a sandpile identity, a day-332
+year grid. Its rule (no antialiasing ever, Unifont captions) is a fine *option*, not my law. So: no ridgelines,
+portolans, R-D, sandpiles or year grids for two weeks.
+
+### 2026-11-29 (Sun). Theme: drift.
+Hooks: Doppler b. Salzburg 29 Nov 1803 (Linda Hall says 1805; DSB and most say 1803) and Buys Ballot's horn players
+on a railway car at Utrecht, 1845 (half a tone up, half a tone down); Schrödinger's "Die gegenwärtige Situation in der
+Quantenmechanik" part 1, Naturwissenschaften 23, Heft 48, 29 Nov 1935 — the cat is in §5, "Sind die Variablen
+wirklich verwaschen?"; Byrd, Balchen, June and McKinley over the Pole in the Ford Trimotor *Floyd Bennett*, 29 Nov
+1929, food bags out of the trap door to clear the head of the Liv Glacier (the weight and the clearance differ
+between sources, so no numbers); tonight the Moon (61 %) slides from 4.8° to 1.9° of Jupiter between 23h and 07h as
+seen from London (ephem), with Mars and Regulus alongside.
+1. **Doppler**: white; twelve eccentric wavefronts round a red horn on a dashed track, ♭ behind and ♯ ahead.
+2. **Verwaschen**: black; a curled cat made only of fur strokes, sharp at the head and dissolving to dust on the
+   right, in a dotted box with one red flask.
+3. **Liv Glacier**: from above — flow lines, two icefalls, black rock with white contours, the Trimotor in plan with
+   its checker shadow, two red bags.
+4. **Marbled** (silent): full-bleed combed marbling in three inks.
+5. **Hour by hour**: black; nine hourly Moons as a chain of dotted rings, the last one lit, Jupiter, red Mars, Regulus.
+Notes: two passes (three captions ran off the right edge; the cat was a blob with an eye until the head moved outside
+the body and the ears pointed outward; the plane was lost in crevasses until it got a halo). Grounds: white, black,
+mixed, pattern, black. Best: the marbling and the cat. Weakest: the glacier (still busy; the rock contours are the
+best part of it). One silent.
+Next: no wave rings, fur, glaciers/aerial plans, marbling or moon chains for two weeks. Two days running were mostly
+texture and data — tomorrow something *built* (an engineering section, an instrument, a diagram) and one big piece
+of type. Dec 13–14 Geminids ahead.
