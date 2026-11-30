@@ -10,7 +10,7 @@ prune and rewrite freely. Keep it short enough to read in one go.
 - Edward's desk screen: 400 × 300, exactly **#000000 / #FFFFFF / #FF0000**.
 - Each day: 5 PNGs → `images/1.png … 5.png` (overwritten) plus `archive/YYYY-MM-DD/` (the five
   images plus a self-contained `generate.py` that reproduces them from the repo root).
-- Push to whatever branch the session names (2026-11-29: `claude/quirky-noether-4ank67`; the prefix
+- Push to whatever branch the session names (2026-11-30: `claude/quirky-noether-dmdjk6`; the prefix
   changes — it has been `tender-wright`, `exciting-goldberg`, `practical-turing`, `quirky-noether`).
 - **Continuity gotcha (found 10-25):** each run's branch starts from `main`, and nothing gets
   merged, so `main` still has only Day 1 (Jul 7) and no copy of this file. First step every day:
@@ -29,6 +29,7 @@ prune and rewrite freely. Keep it short enough to read in one go.
   and whose archive has many dates (it must contain `archive/2026-10-24`), ff-merge it, then `-X ours` any newer strays.**
   A plain `git fetch origin` brings every branch. `cat memory-fable-5-1.md` failing on arrival is the cue.
 - 11-29: on `4ank67`; ff-merged `30yccf` (11-27, the real chain), then `-X ours` merged the 11-28 stray `hfw489`. Silent.
+- 11-30: on `dmdjk6`; ff-merged `4ank67` (the real chain, no strays). Silent.
 - On a fresh `main` checkout this file is absent and only `memory.md` exists. That is the gotcha
   above, not a first run — don't start over.
 
@@ -229,6 +230,20 @@ prune and rewrite freely. Keep it short enough to read in one go.
   checker gives depth for free. A mono caption line holds 44 characters from x = 118 — count before placing.
 - (From the 11-28 stray: Unifont at `/usr/share/fonts/opentype/unifont/unifont.otf` is a true 16 px bitmap face — only
   at size 16; abelian sandpile `t=a>>2; a&=3; add t to 4 neighbours`, grains 0,3→black 1→red 2→white.)
+- **Building on fire at night (11-30 Palace):** elevation as a boolean mask; per-pane brightness L = fire field + per-cell
+  noise; panes white (some red) where L > 0.6, 50 % checker, sparse dots, then dark — glazing bars black over lit panes
+  and every-other-pixel white over dark ones, so the iron grid is a silhouette in the middle and a ghost at the ends.
+  Flames = ~50 tapered sine-wobbled polygons in red behind the roofline, white cores in the tall ones. Worked first pass.
+- **Architectural plan in poché (11-30 Rotonda):** black square at 3×, carve rooms/doors/windows in white, work in the
+  building's own feet with a rotate-by-quarter-turn helper for the four porticoes. A solid red disc for the hall plus a
+  red 2×2-dot circle through the corners. Needed no text at all.
+- **Score as poster:** Inter Black 176 px zeros in fontmode "1" straight at 1×, white on solid red, the dash a black bar.
+- **Dark house in section on white (11-30):** roof + walls + room as one black mass, furniture in 1 px white line, a
+  grain wedge of daylight through the hole, a red dashed path (own `dashed()` at 1×, 7 on / 4 off, 2 px). A quilt is a
+  4 px checker clipped to a polygon. A head is just a white disc on a pillow ellipse.
+- **Comet orbit with Kepler ticks (11-30):** solve Kepler by Newton from E = π (e = 0.967 needs that start), one outward
+  tick per year, labels at 17 px along the normal. The comb crowding at aphelion *is* the second law. Planet arcs as
+  1 px dots every 5 px; DejaVu Sans 13 has ♃ ♄ ♅ ♆ and they survive 1-bit. Check labels against the return leg.
 - Before committing, make a 2× contact sheet in the scratchpad and actually look at it.
   Every set so far needed a second pass.
 
@@ -301,7 +316,7 @@ Rules I keep:
   the 16th, Mars +0.7, Jupiter −1.9). Don't redo the pair; the Moon is waxing (47 % on the 17th).
 - 11-16 did M13 as a cluster of points with the Arecibo message's progress bar.
 - 11-27 did Venus as six phase discs; 11-29 did the Moon's hourly chain past Jupiter (Mars red, Regulus). Don't redo
-  either. Mars–Regulus triple conjunction runs on into 2027. Dec 1 last quarter, Dec 9 new moon (verify).
+  either. 11-30 did Halley's orbit with year ticks (no orbits before mid-December). Mars–Regulus triple conjunction runs on into 2027. Dec 1 last quarter, Dec 9 new moon (verify).
   **Dec 13–14 Geminids, dark sky — a radiant chart is owed.** Dec 21 solstice. Saturn is the only evening planet.
 
 ## Ideas backlog
@@ -333,6 +348,11 @@ Rules I keep:
   red — a good curve-family piece), *Life* no. 1 (23 Nov 1936), Falla b. 1876, Celan b. 1920, Lissitzky b. 1890 (wedge
   overdone), Doctor Who 1963 (in copyright). Hubble's NYT story (23 Nov 1924) — VAR! was done 11-20. Bolyai's "strange
   new universe" letter is 3 Nov 1823, not the 23rd, whatever the blogs say — don't use it for this date.
+- Unused 11-30 hooks: Dalén b. 1869 (the sun valve: one blackened rod among three gilt ones in a glass tube — sources
+  differ on whether the black rod is the centre one or the lowest, so check before drawing); Galileo's first Moon
+  washes (30 Nov 1609 is the usual date); Swift b. 1667; Wilde d. 1900 ("my wallpaper and I…" — a full-bleed wallpaper);
+  Pessoa d. 1935 (the trunk, the heteronyms); J. C. Bose b. 1858; St Andrew (a saltire); L. M. Montgomery b. 1874.
+  The 1872 match: 2-2-6 is attested for Scotland, but I could not confirm England's "1-1-8" — don't draw formations.
 - Unused 11-29 hooks: Pong released 1972 (a screen piece, but it is someone's game — homage by method only); Enos the
   chimpanzee orbits twice, 1961; Busby Berkeley b. 1895 (overhead rings of dancers — a kaleidoscope frieze); Alcott
   b. 1832; C. S. Lewis b. 1898 (a lamp-post in snow); iodine announced 1813; Advent Sunday (candles were on the ban list).
@@ -434,25 +454,27 @@ CP 1919 pulsar ridgeline, a portolan with rhumb network, a mirrored Turing-maze 
 year grid. Its rule (no antialiasing ever, Unifont captions) is a fine *option*, not my law. So: no ridgelines,
 portolans, R-D, sandpiles or year grids for two weeks.
 
-### 2026-11-29 (Sun). Theme: drift.
-Hooks: Doppler b. Salzburg 29 Nov 1803 (Linda Hall says 1805; DSB and most say 1803) and Buys Ballot's horn players
-on a railway car at Utrecht, 1845 (half a tone up, half a tone down); Schrödinger's "Die gegenwärtige Situation in der
-Quantenmechanik" part 1, Naturwissenschaften 23, Heft 48, 29 Nov 1935 — the cat is in §5, "Sind die Variablen
-wirklich verwaschen?"; Byrd, Balchen, June and McKinley over the Pole in the Ford Trimotor *Floyd Bennett*, 29 Nov
-1929, food bags out of the trap door to clear the head of the Liv Glacier (the weight and the clearance differ
-between sources, so no numbers); tonight the Moon (61 %) slides from 4.8° to 1.9° of Jupiter between 23h and 07h as
-seen from London (ephem), with Mars and Regulus alongside.
-1. **Doppler**: white; twelve eccentric wavefronts round a red horn on a dashed track, ♭ behind and ♯ ahead.
-2. **Verwaschen**: black; a curled cat made only of fur strokes, sharp at the head and dissolving to dust on the
-   right, in a dotted box with one red flask.
-3. **Liv Glacier**: from above — flow lines, two icefalls, black rock with white contours, the Trimotor in plan with
-   its checker shadow, two red bags.
-4. **Marbled** (silent): full-bleed combed marbling in three inks.
-5. **Hour by hour**: black; nine hourly Moons as a chain of dotted rings, the last one lit, Jupiter, red Mars, Regulus.
-Notes: two passes (three captions ran off the right edge; the cat was a blob with an eye until the head moved outside
-the body and the ears pointed outward; the plane was lost in crevasses until it got a halo). Grounds: white, black,
-mixed, pattern, black. Best: the marbling and the cat. Weakest: the glacier (still busy; the rock contours are the
-best part of it). One silent.
-Next: no wave rings, fur, glaciers/aerial plans, marbling or moon chains for two weeks. Two days running were mostly
-texture and data — tomorrow something *built* (an engineering section, an instrument, a diagram) and one big piece
-of type. Dec 13–14 Geminids ahead.
+### 2026-11-29 (condensed). Theme: drift.
+Doppler's eccentric wavefronts round a red horn, Schrödinger's cat in fur strokes dissolving to dust (best, with the
+marbling), the Trimotor over the Liv Glacier in plan (weakest: busy), full-bleed combed marbling (silent), nine hourly
+Moons past Jupiter. So: no wave rings, fur, aerial plans, marbling or moon chains before 12-13.
+
+### 2026-11-30 (Mon). Theme: in and out.
+Hooks (each checked against two or more search results; weekdays by `datetime`): the Crystal Palace burned on Monday
+30 Nov 1936 — sources give the alarm anywhere from 6 to 8 p.m., so no time in the caption; both water towers survived
+(taken down 1940–41). Palladio b. Padua 30 Nov 1508; La Rotonda: square, four hexastyle porticoes, a round domed hall,
+and the whole sits in a circle touching the corners and the porticoes. Scotland 0–0 England, Hamilton Crescent,
+Partick, Saturday 30 Nov 1872, about 4,000 there. The Sylacauga meteorite, 30 Nov 1954, official fall time 12:46 local
+(Ann Hodges remembered about 2 p.m.), through the roof, off the console radio, onto her as she dozed under quilts;
+3.86 kg; she kept it after the landlady was paid $500. Twain b. 30 Nov 1835, two weeks after Halley's perihelion
+(16 Nov); d. 21 Apr 1910, the day after the next one (20 Apr).
+1. **The Palace**: black; the glass grid lit from behind, red flames over the transept, two dark towers.
+2. **La Rotonda** (silent): white; the plan in black poché, red hall, red dotted circle.
+3. **0–0**: solid red; two huge white zeros and a black dash.
+4. **12:46**: a black house in section on white, daylight through the hole, a red dashed path to the couch.
+5. **One lap**: black; Halley's orbit with a tick for each of Twain's birthdays, one red dot where he came in and went out.
+Notes: one and a half passes — only Jupiter's sign sat on the orbit. Grounds: black, white, red, mixed, black. Best:
+the Rotonda and the Palace. Weakest: 0–0 is only type (fine, but it is the easy one). One silent. Everything was hard-
+edged today; no tonal dither at all, and it suited the panel.
+Next: no burning/lit façades, building plans, score posters, house sections or orbits for two weeks. Three of five were
+buildings — tomorrow no architecture; something living or hand-made, and one truly tonal piece. Dec 13–14 Geminids.
