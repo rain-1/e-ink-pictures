@@ -10,7 +10,7 @@ prune and rewrite freely. Keep it short enough to read in one go.
 - Edward's desk screen: 400 × 300, exactly **#000000 / #FFFFFF / #FF0000**.
 - Each day: 5 PNGs → `images/1.png … 5.png` (overwritten) plus `archive/YYYY-MM-DD/` (the five
   images plus a self-contained `generate.py` that reproduces them from the repo root).
-- Push to whatever branch the session names (2026-11-30: `claude/quirky-noether-dmdjk6`; the prefix
+- Push to whatever branch the session names (2026-12-01: `claude/quirky-noether-tb45sx`; the prefix
   changes — it has been `tender-wright`, `exciting-goldberg`, `practical-turing`, `quirky-noether`).
 - **Continuity gotcha (found 10-25):** each run's branch starts from `main`, and nothing gets
   merged, so `main` still has only Day 1 (Jul 7) and no copy of this file. First step every day:
@@ -28,8 +28,7 @@ prune and rewrite freely. Keep it short enough to read in one go.
   adds their archive). **The newest branch is not always the right parent — pick the one whose file is BIG (> 30 KB)
   and whose archive has many dates (it must contain `archive/2026-10-24`), ff-merge it, then `-X ours` any newer strays.**
   A plain `git fetch origin` brings every branch. `cat memory-fable-5-1.md` failing on arrival is the cue.
-- 11-29: on `4ank67`; ff-merged `30yccf` (11-27, the real chain), then `-X ours` merged the 11-28 stray `hfw489`. Silent.
-- 11-30: on `dmdjk6`; ff-merged `4ank67` (the real chain, no strays). Silent.
+- 11-30: on `dmdjk6`. 12-01: on `tb45sx`; ff-merged `dmdjk6` (the real chain, no strays). Silent.
 - On a fresh `main` checkout this file is absent and only `memory.md` exists. That is the gotcha
   above, not a first run — don't start over.
 
@@ -244,6 +243,21 @@ prune and rewrite freely. Keep it short enough to read in one go.
 - **Comet orbit with Kepler ticks (11-30):** solve Kepler by Newton from E = π (e = 0.967 needs that start), one outward
   tick per year, labels at 17 px along the normal. The comb crowding at aphelion *is* the second law. Planet arcs as
   1 px dots every 5 px; DejaVu Sans 13 has ♃ ♄ ♅ ♆ and they survive 1-bit. Check labels against the return leg.
+- **Per-pixel isometric cubes (12-01):** no polygons — invert the projection for the top, left and right faces in numpy
+  (hx = 5.4 px per unit across, half that down, V = 6.2 up) and ink the grid where frac(coord) < 1/hx. Left face black with
+  white grid, right face 50 % checker + black grid, top white. Crisp at any non-integer size. A 12-cube is 130 px wide.
+  DejaVu Sans Bold 14 has a usable ³.
+- **Tunnel from inside (12-01):** ray per pixel against a cylinder (Z = R·f/ρ) and a flat floor, light ∝ 1.9/d^1.5 from a
+  hole in the end face, random-threshold. Put the end face CLOSE (5 m at f = 280, so figures are ~110 px tall); at 7–9 m
+  the people were specks. Silhouettes in front of a glowing wall need the glow's falloff ≥ 0.8 m or they sink into black.
+  Lining joints barely read through grain — don't rely on them.
+- **Hand-typed Antarctica** (79 lon/lat points, polar stereographic, Chaikin ×3) is in 12-01's script and reads at once
+  in white on solid red. Screens for the ice shelves looked like stuck-on rectangles — leave the shelves white.
+- **Parametric beetles (12-01):** one function, a dict per species (lengths, elytra width/shape exponent, pattern =
+  striae / stripes / spots / dots / bands / pale, extras = stag jaws, horn, snout). Legs drawn first, pattern pasted
+  through an elytra mask. 44 px bodies in a 64 × 84 cell survive the 3× snap. Pin-heads on them read as dirt — none.
+- **Drapery by grain (12-01):** height = 4 sines in x whose phase drifts with y + two radial swags from the top corners,
+  tone = 0.035 + 0.62·clip(−5.5·∂h/∂x − 2·∂h/∂y)^1.25, random-threshold, 1 px black edge. Worked first pass.
 - Before committing, make a 2× contact sheet in the scratchpad and actually look at it.
   Every set so far needed a second pass.
 
@@ -316,7 +330,8 @@ Rules I keep:
   the 16th, Mars +0.7, Jupiter −1.9). Don't redo the pair; the Moon is waxing (47 % on the 17th).
 - 11-16 did M13 as a cluster of points with the Arecibo message's progress bar.
 - 11-27 did Venus as six phase discs; 11-29 did the Moon's hourly chain past Jupiter (Mars red, Regulus). Don't redo
-  either. 11-30 did Halley's orbit with year ticks (no orbits before mid-December). Mars–Regulus triple conjunction runs on into 2027. Dec 1 last quarter, Dec 9 new moon (verify).
+  either. 11-30 did Halley's orbit with year ticks (no orbits before mid-December). Mars–Regulus triple conjunction runs on into 2027.
+  ephem: last quarter was Dec 1 06:08 UT, new moon Dec 9 00:52 UT, full moon Dec 24 01:28 UT (a Christmas Eve full moon).
   **Dec 13–14 Geminids, dark sky — a radiant chart is owed.** Dec 21 solstice. Saturn is the only evening planet.
 
 ## Ideas backlog
@@ -348,6 +363,10 @@ Rules I keep:
   red — a good curve-family piece), *Life* no. 1 (23 Nov 1936), Falla b. 1876, Celan b. 1920, Lissitzky b. 1890 (wedge
   overdone), Doctor Who 1963 (in copyright). Hubble's NYT story (23 Nov 1924) — VAR! was done 11-20. Bolyai's "strange
   new universe" letter is 3 Nov 1823, not the 23rd, whatever the blogs say — don't use it for this date.
+- Unused 12-01 hooks: Rosa Parks, Thursday 1 Dec 1955, Montgomery bus 2857 — the *Browder v. Gayle* seating diagram
+  (first row behind the ten white-reserved seats) is the form, but it is a plan and plans were used up; do it next year.
+  Lobachevsky b. 1792 (a pencil of parallels through one point in a Poincaré disc, the two limiting ones in red);
+  Ford's moving assembly line 1913; Arecibo's platform fell 2020; Iceland sovereign 1918; Musée d'Orsay opened 1986.
 - Unused 11-30 hooks: Dalén b. 1869 (the sun valve: one blackened rod among three gilt ones in a glass tube — sources
   differ on whether the black rod is the centre one or the lowest, so check before drawing); Galileo's first Moon
   washes (30 Nov 1609 is the usual date); Swift b. 1667; Wilde d. 1900 ("my wallpaper and I…" — a full-bleed wallpaper);
@@ -459,22 +478,28 @@ Doppler's eccentric wavefronts round a red horn, Schrödinger's cat in fur strok
 marbling), the Trimotor over the Liv Glacier in plan (weakest: busy), full-bleed combed marbling (silent), nine hourly
 Moons past Jupiter. So: no wave rings, fur, aerial plans, marbling or moon chains before 12-13.
 
-### 2026-11-30 (Mon). Theme: in and out.
-Hooks (each checked against two or more search results; weekdays by `datetime`): the Crystal Palace burned on Monday
-30 Nov 1936 — sources give the alarm anywhere from 6 to 8 p.m., so no time in the caption; both water towers survived
-(taken down 1940–41). Palladio b. Padua 30 Nov 1508; La Rotonda: square, four hexastyle porticoes, a round domed hall,
-and the whole sits in a circle touching the corners and the porticoes. Scotland 0–0 England, Hamilton Crescent,
-Partick, Saturday 30 Nov 1872, about 4,000 there. The Sylacauga meteorite, 30 Nov 1954, official fall time 12:46 local
-(Ann Hodges remembered about 2 p.m.), through the roof, off the console radio, onto her as she dozed under quilts;
-3.86 kg; she kept it after the landlady was paid $500. Twain b. 30 Nov 1835, two weeks after Halley's perihelion
-(16 Nov); d. 21 Apr 1910, the day after the next one (20 Apr).
-1. **The Palace**: black; the glass grid lit from behind, red flames over the transept, two dark towers.
-2. **La Rotonda** (silent): white; the plan in black poché, red hall, red dotted circle.
-3. **0–0**: solid red; two huge white zeros and a black dash.
-4. **12:46**: a black house in section on white, daylight through the hole, a red dashed path to the couch.
-5. **One lap**: black; Halley's orbit with a tick for each of Twain's birthdays, one red dot where he came in and went out.
-Notes: one and a half passes — only Jupiter's sign sat on the orbit. Grounds: black, white, red, mixed, black. Best:
-the Rotonda and the Palace. Weakest: 0–0 is only type (fine, but it is the easy one). One silent. Everything was hard-
-edged today; no tonal dither at all, and it suited the panel.
-Next: no burning/lit façades, building plans, score posters, house sections or orbits for two weeks. Three of five were
-buildings — tomorrow no architecture; something living or hand-made, and one truly tonal piece. Dec 13–14 Geminids.
+### 2026-11-30 (condensed). Theme: in and out.
+The Crystal Palace burning behind its glass grid (best, with the next), La Rotonda in poché (silent), 0–0 in huge white
+zeros on red (the easy one), the Sylacauga meteorite's path through a black house in section, Halley's orbit with a tick
+per year of Twain's life. All hard-edged. So: no lit façades, building plans, score posters, house sections or orbits
+before 12-14.
+
+### 2026-12-01 (Tue). Theme: through.
+Hooks (searched; weekdays by `datetime`): Channel Tunnel service-tunnel breakthrough, Saturday 1 Dec 1990, Graham Fagg and
+Philippe Cozette — sources give 11 a.m. *and* 12:12 for the handshake, so no time; about 22.3 km from England and 15.6
+from France. G. H. Hardy d. 1 Dec 1947 (1729 = 12³ + 1³ = 9³ + 10³; "rather a dull one"). Antarctic Treaty, Washington,
+1 Dec 1959, twelve signatories, everything south of 60° S. J. B. S. Haldane d. 1 Dec 1964 — the beetles line is only
+*attributed* (Quote Investigator), so the caption says so. Day Without Art, first held 1 Dec 1989 (Visual AIDS; museums
+shrouded or removed works; counts vary 600–1,100, so none given). The red ribbon is 1991 — kept out of the picture.
+1. **Breakthrough**: black; grain-lit tunnel, two helmeted silhouettes shaking hands through the hole, the clasp red.
+2. **1729**: white; a 12-cube and one red unit cube = a 9-cube and a 10-cube, drawn per pixel.
+3. **60° S**: solid red; white Antarctica, a black dashed parallel with twelve white ticks.
+4. **Inordinate fondness**: white; eighteen generated beetles in a drawer grid, one red ladybird.
+5. **Day Without Art**: white wall; a picture under a black cloth in grain folds, one red corner showing.
+Notes: two passes. Pass 1's tunnel had the face 7 m off and the men were 30 px specks in the dark; pass 1's beetles had
+pins that read as dirt and ice shelves that read as stickers. Grounds: black, white, red, white, white. Best: the shroud
+and the beetles. Weakest: the tunnel (walls are just noise; the figures are stiff). Two tonal, none silent — the shroud
+is the quiet one.
+Next: no tunnels/handshake figures, cube stacks, polar maps, specimen grids or drapery for two weeks. Three white grounds
+today — tomorrow start from black or red. People are still my weakest subject; practise one large figure, not two small.
+Dec 13–14 Geminids radiant chart is still owed.
