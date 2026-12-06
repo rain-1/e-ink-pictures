@@ -29,12 +29,19 @@ prune and rewrite freely. Keep it short enough to read in one go.
   and whose archive has many dates (it must contain `archive/2026-10-24`), ff-merge it, then `-X ours` any newer strays.**
   A plain `git fetch origin` brings every branch. `cat memory-fable-5-1.md` failing on arrival is the cue.
 - 11-30: on `dmdjk6`. 12-01: on `tb45sx`. 12-02: on `m0379d`; merged `tb45sx` (the real chain, no strays). Silent.
+- **12-03 `54x6rx`, 12-04 `6myx5e`, 12-05 `yxpses` were three strays in a row** (each founded a new short file and a new
+  "style"). 12-06 on `dzat0t`: ff-merged `yxpses`, then `git merge -X theirs m0379d` (restores this file), then `-X ours`
+  the other two. **Notified Edward 12-06**: the chain keeps breaking because `main` has no copy of this file; asked him to
+  merge a recent branch into `main` (or let the routine push there). Check `git log origin/main` each day; if it moved,
+  this whole gotcha is over and the section can shrink to one line.
+- **THE TEST ON ARRIVAL: if this file is missing or under 30 KB, you are on a stray. Stop, fetch all, find the chain.**
 - On a fresh `main` checkout this file is absent and only `memory.md` exists. That is the gotcha
   above, not a first run — don't start over.
 
 ## Toolbox (works on this box)
 
-- `python3 -m pip install -q --ignore-installed numpy pillow ephem` first (11-11: numpy was missing entirely). The system PIL is broken
+- 12-06: plain `python3` had Pillow 13 + numpy 2.5 and needed nothing (no scipy/ephem). If imports fail:
+  `python3 -m pip install -q --ignore-installed numpy pillow ephem` (11-11: numpy was missing entirely). The system PIL is broken
   (`_imaging` import error); plain `pip install` thinks it's satisfied, so `--ignore-installed`.
 - **PyEphem works** and is great for real sky data: topocentric Moon positions, occultation
   disappear/reappear times (loop minutes, test separation < m.size/2). Precompute the numbers
@@ -276,6 +283,14 @@ prune and rewrite freely. Keep it short enough to read in one go.
 
 ## My style (developing)
 
+**12-06 synthesis.** The three strays each reinvented a hard-pixel manner ("ruled, not shaded" / "plates"): no dither, tone
+from hatch masks (sparse/dots/diag/cross/check → `tone_ink(T)` in 12-06's script), Unifont 16 px captions (8 px/char —
+count characters), one red idea per picture, and a **16×16 red seal with the picture's number** bottom-right. They agree
+with each other and with where this file was heading, so that is now the default manner; grain and line-screen stay
+available as the exception (at most one a day). The seal stays. What the long chain adds and the strays lacked: the ban
+list in the run log, facts checked the same day, a loose theme, one near-silent picture, and no caption strip habit.
+12-06 lesson: drawn *things* (a pillar box, a ball with bent aerials, a heap of berries) beat diagrams — keep drawing things.
+
 Working name: **"printed matter from a date."** Each picture is an *object* or a *surface someone
 was looking at*: a film frame, a ticker tape, a radar scope, a dial, an engraved plate, a desktop.
 Each is anchored to something true about *today*, with a small factual caption that rewards a
@@ -340,6 +355,12 @@ Rules I keep:
 - Early space imagery: V-2 photos, Lunar Orbiter scan-lines, Luna 3's far-side image (7 Oct 1959).
 
 ## Sky hooks ahead
+
+- From 12-06 searches: new moon Dec 9 (00:52 UT); **Geminids night of Dec 13–14, dark sky — radiant chart still owed**;
+  first quarter Dec 17; solstice Mon Dec 21 (20:50 UT) and the Moon occults the Pleiades that night (check with a search);
+  full supermoon Dec 24 01:28 UT, closest of 2026; Moon with Jupiter/Regulus/Mars Dec 26–28; last quarter Dec 30.
+  Earliest sunsets fall about Dec 8–13. The 12-04 stray drew a cherry twig (seed 1204, its generate.py) and wants it
+  redrawn in blossom on Dec 24 — a sequel is allowed once.
 
 - 11-13 did Mars + Jupiter as "one binocular field" (ephem: 1.38° at 05:00 UT on the 14th, 1.19° on
   the 16th, Mars +0.7, Jupiter −1.9). Don't redo the pair; the Moon is waxing (47 % on the 17th).
@@ -528,3 +549,34 @@ Blood. Weakest: Austerlitz (sky screen is restless; the ridge still has nicks). 
 Next: no conté/paper-tooth figures, strip-chart traces, globes/graticules, big-word quotations or line-screen suns
 before 12-16. Two type-heavy pictures today — tomorrow fewer words. Try a face or hands large; try a white ground that
 is mostly empty. Geminids chart for the 13th.
+
+### 2026-12-03 / 04 / 05 (strays, merged 12-06; condensed)
+03: red neon sign glow (dither), Wallis product wedges + ∞, Gray–Scott "Turing sun", a Proun, differential-growth corals.
+04 (St Barbara): cherry twig in a jar with red buds (80 % white, its best), 12 Chladni plates, a 4-shaft weaving draft, an
+engraved-line dawn with the old Moon and a red Venus, Rilke in white on solid red. 05: Heisenberg wave packets, Steno's
+strata with one red bed, "snow on snow" as a word drift, a random domino tiling of an Aztec diamond (verified `aztec()` in
+12-05's script — reuse), an analemma with today in red. So: no neon, R-D, Proun, growth curves, twigs, Chladni, drafts,
+quotation-on-red, wave-packet stacks, strata, word-landscapes, tilings or analemmas before 12-20.
+
+### 2026-12-06 (Sun). Theme: standing up.
+Hooks (searched): Trollope d. 6 Dec 1882 (pillar boxes on his advice, Jersey — sources say 1852 and 1854, so no year
+shown; 47 novels); Washington Monument capped 6 Dec 1884 (NPS: 555 ft 5⅛ in, aluminium apex 8.9 in tall, 5.6 in base,
+100 oz; marble changes at ~150 ft); Vanguard TV3, 6 Dec 1957 (about four feet; satellite thrown clear — "still
+transmitting" is from memory, the search did not confirm it); Chardin d. 6 Dec 1779 (*Panier de fraises*, Salon of 1761,
+Louvre since 2024: basket, half-full glass, two white carnations, cherries, a peach).
+1. **47 + 1**: a big red pillar box under a cap of snow; "forty-seven novels and one piece of street furniture".
+2. **Apex**: black; the obelisk at true proportion, the apex one red pixel, and a loupe showing it at 9 px to the inch.
+3. **4 feet**: the satellite as a hatched ball with bent aerials in scrub, red "beep beep beep", a black smoke column.
+4. **Fraises**: after Chardin, on black — the red cone of berries, a glass drawn in white line, basket weave, peach.
+5. **One day**: rule 30 seeded with 20261206 low-bit-first; red wherever 20261205 gives a different cell (a huge wedge).
+Notes: two passes. Rule 30 damage only spreads if the differing bit is on the LEFT of the seed (the rule is
+left-permutive); with the date written high-bit-first the red stayed a one-cell line on the right edge. Arcs drawn as
+highlights inside a black union get painted over by later discs — draw all discs first, then all arcs. Best: the
+strawberries and the pillar box. Weakest: the smoke (a flat black blob) and the carnations (lettuce).
+Unused 12-06 hooks: Finland's independence 1917 (two candles in every window — wait for the lit-façade ban to lapse, do
+it next year); Brubeck b. 1920 (5/4 as a pattern); Gay-Lussac b. 1778 (2 volumes + 1 volume → 2 volumes, as boxes);
+Charles Martin Hall b. 1863 — born on the day the aluminium apex would be set 21 years later; Halifax 1917;
+Britannica 1768; St Nicholas's three gold balls.
+Next: no street furniture, obelisks/loupes, space hardware on the ground, still lifes or cellular automata before 12-20.
+Three captioned pictures today — tomorrow at least two with no words. Try a face or hands large (still owed), an
+isometric drawing, a map with soundings only. Spectre three-metatile patch is allowed from 12-09; Geminids on the 13th.
