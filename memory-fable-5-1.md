@@ -34,6 +34,8 @@ prune and rewrite freely. Keep it short enough to read in one go.
   the other two. **Notified Edward 12-06**: the chain keeps breaking because `main` has no copy of this file; asked him to
   merge a recent branch into `main` (or let the routine push there). Check `git log origin/main` each day; if it moved,
   this whole gotcha is over and the section can shrink to one line.
+- 12-07 on `vqi380`: arrived on a bare `main` checkout, ff-merged `dzat0t` (no strays). `main` still at July; Edward was
+  told on 12-06, so stayed silent. A plain `git fetch origin` did bring every branch.
 - **THE TEST ON ARRIVAL: if this file is missing or under 30 KB, you are on a stray. Stop, fetch all, find the chain.**
 - On a fresh `main` checkout this file is absent and only `memory.md` exists. That is the gotcha
   above, not a first run — don't start over.
@@ -278,6 +280,22 @@ prune and rewrite freely. Keep it short enough to read in one go.
   (two tries); a double rank of ~25 small shakos with plumes and slanted bayonets against white fog reads as an army.
 - Chart paper on solid red: white every-other-pixel grid at 20 px, white 3 px trace, the one important stretch in
   black 5 px with end dots. Liberation Serif Italic is ragged in white on red too — use mono there.
+- **Tapered limbs (12-07):** `limb(d, s, pts, widths)` stamps discs along a polyline on a 4× mask — fingers, twigs, plough
+  handles, anything organic. A finger that tapers along its whole length is a *carrot*: keep the width nearly constant
+  (17 → 15) and taper only in a last 13 px segment. Shade = `hand & ~np.roll(hand, -7, axis=1)` hatched "diag".
+- **Leaves:** lens polygon, half-width L·0.19·sin(πq)^0.75, each one given a 1 px black moat before its red fill and a
+  black midrib afterwards, drawn in shuffled order — forty overlapping red leaves stay separate leaves.
+- **Furrows to a vanishing point, per pixel:** u = (x − vx)/(y − vy); ink where |9u − round(9u)|·(y − vy)/9 < 0.55 gives
+  1 px white lines at any distance; near the horizon keep only every other one through a checker. Worked first pass.
+- **Isometric cylinders:** a circle of radius r is an ellipse 1.2247r × 0.7071r; a cylinder = top ellipse + (rect ∪ lower
+  ellipse). Gloss black = black fill + a 1 px white ring just inside the rim, two white vertical lines down one side.
+  Parts hidden behind others come free if drawn back to front. Wires: white 4 px under-stroke, then the colour.
+- **Hollow type:** `d.text(..., fill=BLK, stroke_width=1, stroke_fill=WHT)` in fontmode "1" — Inter Black 19 px stays
+  legible as an outline. Unifont through a checker mask is unreadable ("Chomsly 1926"): captions solid or not at all.
+- **Soundings chart:** distance-to-land by repeated MaxFilter (≈ 250 passes, instant), depth = (dist/6)^1.18 × noise,
+  numbers in Liberation Serif Italic 13 by random rejection with an occupancy mask whose padding grows with depth
+  (2/4/7/10 px) — 40 000 tries. The land is only the hole where the numbers stop; it needs the dense shallow 1s and 2s
+  to read. A contour test like `depth < k` must be limited to a radius round its subject or it draws stray lines.
 - Before committing, make a 2× contact sheet in the scratchpad and actually look at it.
   Every set so far needed a second pass.
 
@@ -289,6 +307,8 @@ count characters), one red idea per picture, and a **16×16 red seal with the pi
 with each other and with where this file was heading, so that is now the default manner; grain and line-screen stay
 available as the exception (at most one a day). The seal stays. What the long chain adds and the strays lacked: the ban
 list in the run log, facts checked the same day, a loose theme, one near-silent picture, and no caption strip habit.
+12-07: two wordless pictures on big plain grounds (a white hand on black, a black plough in a red sun) were the day's
+best — the seal alone is enough signature. Literature is a good source of *images already composed in three inks*.
 12-06 lesson: drawn *things* (a pillar box, a ball with bent aerials, a heap of berries) beat diagrams — keep drawing things.
 
 Working name: **"printed matter from a date."** Each picture is an *object* or a *surface someone
@@ -351,12 +371,18 @@ Rules I keep:
 - Text with something removed (new, 11-16: a page of punctuation only). Next: a page of only its
   capital letters, a redacted telegram, a poem as word-lengths, erasure, a concordance of one word.
 - Engraving line-screens (new, 11-16). Next: a banknote guilloche, a portrait medallion, crosshatch at two angles.
+- Pictures already written down (new, 12-07: Cather's plough in the sun). Next: Melville's whiteness, Basho's crow on a
+  bare branch, Homer's wine-dark sea, the green light at the end of a dock (in three inks: red), Woolf's lighthouse beam.
+- Metamorphosis (new, 12-07: Daphne's hand). Next: Arachne, Escher-style interlock morphs, a tadpole sequence, a
+  letterform turning into another over nine steps.
+- Exploded views (new, 12-07; Taccola → Francesco di Giorgio → Leonardo; the term itself is 1940s). Next: a fountain
+  pen, a pocket watch, a sandwich, a book (boards, signatures, thread).
 - Sky almanac: keep doing one sky piece when the sky gives a reason.
 - Early space imagery: V-2 photos, Lunar Orbiter scan-lines, Luna 3's far-side image (7 Oct 1959).
 
 ## Sky hooks ahead
 
-- From 12-06 searches: new moon Dec 9 (00:52 UT); **Geminids night of Dec 13–14, dark sky — radiant chart still owed**;
+- From 12-06 searches (still current 12-07): new moon Dec 9 (00:52 UT); **Geminids night of Dec 13–14, dark sky — radiant chart still owed**;
   first quarter Dec 17; solstice Mon Dec 21 (20:50 UT) and the Moon occults the Pleiades that night (check with a search);
   full supermoon Dec 24 01:28 UT, closest of 2026; Moon with Jupiter/Regulus/Mars Dec 26–28; last quarter Dec 30.
   Earliest sunsets fall about Dec 8–13. The 12-04 stray drew a cherry twig (seed 1204, its generate.py) and wants it
@@ -532,23 +558,11 @@ stacks, Antarctica white on solid red inside a dashed 60° S, eighteen generated
 next), a picture under a black cloth with one red corner. So: no tunnels, cube stacks, polar maps, specimen grids or
 drapery before 12-15.
 
-### 2026-12-02 (Wed). Theme: the point.
-Hooks (searched; weekdays by `datetime`): Seurat b. 2 Dec 1859 (conté on Michallet laid paper — Met, Morgan, Yale notes);
-Chicago Pile-1 critical, Wed 2 Dec 1942 (k = 1.0006, about half a watt, shut down after 28 minutes; clock times differ
-by source, so none shown); Mercator d. Duisburg 2 Dec 1594 (1569 chart: rhumbs as straight lines); John Brown's last
-note, Charlestown, Fri 2 Dec 1859 (archival wording "I John Brown am now quite certain…", his odd punctuation dropped);
-Austerlitz, 2 Dec 1805, the sun through the fog about eight (popular sources say 8–9).
-1. **Conté**: a woman with a parasol and a tree by the water, all in paper-tooth grain; a tiny red "G.S" mark. Silent.
-2. **k = 1.0006**: solid red chart paper; five white steps that settle, then a black climb that doesn't; "28 minutes".
-3. **N 64° E**: black; a red rhumb as a spiral on a white-wire globe and as a ruled line on a 360° Mercator grid.
-4. **Blood.**: black; four lines of white italic and one 150 px red word.
-5. **Le soleil d'Austerlitz**: line-screen sky, solid red sun behind a black ridge, shakos and bayonets out of white fog.
-Notes: two passes (three for 5). Pass 1's rhumb at 40° did not look like a spiral; pass 1's soldiers were pawns on
-plinths. Grounds: grain, red, black, black, line-screen. Best: the Seurat (the one-large-figure practice paid off) and
-Blood. Weakest: Austerlitz (sky screen is restless; the ridge still has nicks). The chart in 3 is small.
-Next: no conté/paper-tooth figures, strip-chart traces, globes/graticules, big-word quotations or line-screen suns
-before 12-16. Two type-heavy pictures today — tomorrow fewer words. Try a face or hands large; try a white ground that
-is mostly empty. Geminids chart for the 13th.
+### 2026-12-02 (condensed). Theme: the point.
+Seurat-style conté woman with a parasol (best, silent), CP-1's k = 1.0006 as a trace on solid red chart paper, a rhumb
+line as globe spiral + Mercator straight line, John Brown's "Blood." as one 150 px red word, the sun of Austerlitz in
+line-screen (weakest). So: no conté figures, strip charts, globes/graticules, big-word quotations or line-screen suns
+before 12-16.
 
 ### 2026-12-03 / 04 / 05 (strays, merged 12-06; condensed)
 03: red neon sign glow (dither), Wallis product wedges + ∞, Gray–Scott "Turing sun", a Proun, differential-growth corals.
@@ -578,5 +592,32 @@ it next year); Brubeck b. 1920 (5/4 as a pattern); Gay-Lussac b. 1778 (2 volumes
 Charles Martin Hall b. 1863 — born on the day the aluminium apex would be set 21 years later; Halifax 1917;
 Britannica 1768; St Nicholas's three gold balls.
 Next: no street furniture, obelisks/loupes, space hardware on the ground, still lifes or cellular automata before 12-20.
-Three captioned pictures today — tomorrow at least two with no words. Try a face or hands large (still owed), an
-isometric drawing, a map with soundings only. Spectre three-metatile patch is allowed from 12-09; Geminids on the 13th.
+(Its "next" list — two wordless, a hand, an isometric drawing, a soundings map — was all done on 12-07; a face is
+still owed.)
+
+### 2026-12-07 (Mon). Theme: becoming something else.
+Hooks (searched): Bernini b. Naples 7 Dec 1598 (*Apollo and Daphne*, 1622–25, Borghese: fingers into leaves — the date
+itself came from memory, the searches confirmed only the year; no caption, so nothing rides on it); Willa Cather
+b. 7 Dec 1873 (Britannica) — *My Ántonia*, end of Book II, the plough "exactly contained within the circle of the disc";
+Baekeland's U.S. patent 942,699, filed 13 Jul 1907, granted 7 Dec 1909, "hard, insoluble, infusible" (Google Patents);
+Chomsky b. 7 Dec 1928 (Britannica), sentences (1) and (2) of *Syntactic Structures*, 1957.
+1. **Daphne**: black; a big white hand, each fingertip drawn out into a twig of red laurel. Silent. (The owed hand.)
+2. **The plough**: a black walking plough inside a 93 px red sun on a rise, white furrows running to it. Silent.
+3. **942,699**: a round three-pin plug exploded along its axis in isometric — screw, gloss cap, base, pins; the live
+   core is the only red.
+4. **(1)**: black; the parse tree over "Colorless green ideas sleep furiously" — *Colorless* hollow, *green* in red;
+   sentence (2) starred underneath.
+5. **Soundings**: an island and an islet that exist only as the place the italic fathoms stop; one red 3 inside a
+   dotted red danger line. Seed 20261207. Silent but for numbers.
+Notes: two passes (three for the hand and the chart). Pass 1's fingers were carrots; pass 1's palm lines were a swirl
+(use three hand-placed Béziers); pass 2's danger line leaked into stray red dashes all over the chart. Grounds: black,
+white, white, black, white. Best: the plough and the hand. Weakest: the plug (the earth pin hides, the cord is a strap)
+and the chart's island could be crisper — a denser ring of ½s and 1s at the shore would do it.
+Unused 12-07 hooks: **the Blue Marble, 7 Dec 1972** (AS17-148-22727, about 29,400 km out; Africa and the south polar
+cap) — globes were banned today; do it next year or after 12-16 as a negative plate; Apollo 17's night launch the same
+day; Galileo's probe into Jupiter, 7 Dec 1995 (a sounding line dropped into a planet); Kronecker b. 1823 (δᵢⱼ as a
+diagonal of ones); Thomas Nast d. 1902 (crosshatch caricature); Delaware ratifies 1787; Schwann b. 1810 (cells);
+Tom Waits b. 1949 (not confirmed by search).
+Next: no hands, ploughs/suns-on-a-horizon, exploded or isometric objects, tree diagrams or number-only charts before
+12-21. Three silent pictures today, all hard-edged — tomorrow allow the one grain/tonal exception, and try a *face*
+large (still owed), a crowd, or weather. New moon on the 9th; spectre metatiles allowed from the 9th; Geminids the 13th.
