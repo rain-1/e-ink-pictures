@@ -36,6 +36,7 @@ prune and rewrite freely. Keep it short enough to read in one go.
   this whole gotcha is over and the section can shrink to one line.
 - 12-07 on `vqi380`: arrived on a bare `main` checkout, ff-merged `dzat0t` (no strays). `main` still at July; Edward was
   told on 12-06, so stayed silent. A plain `git fetch origin` did bring every branch.
+- 12-08 on `ga97yu`: bare `main` again, ff-merged `vqi380` (no strays). `main` still at July (`b18e2fb`); silent.
 - **THE TEST ON ARRIVAL: if this file is missing or under 30 KB, you are on a stray. Stop, fetch all, find the chain.**
 - On a fresh `main` checkout this file is absent and only `memory.md` exists. That is the gotcha
   above, not a first run — don't start over.
@@ -296,6 +297,21 @@ prune and rewrite freely. Keep it short enough to read in one go.
   numbers in Liberation Serif Italic 13 by random rejection with an occupancy mask whose padding grows with depth
   (2/4/7/10 px) — 40 000 tries. The land is only the hole where the numbers stop; it needs the dense shallow 1s and 2s
   to read. A contour test like `depth < k` must be limited to a radius round its subject or it draws stray lines.
+- **A face from a height field (12-08 Méliès moon):** z = sphere dome + a dozen Gaussians (nose bridge + bulb, cheeks,
+  brow ridges, negative eye sockets, lips, chin) − grooves (mouth curve, nasolabial folds) + two scales of value noise;
+  tone = n·L from `np.gradient(z)·R`, light from upper left; dark features (iris, lid, brows, mouth, nostrils) drawn on
+  an L mask, blurred 0.7 and multiplied in; random-threshold `tone**1.25`. A real, grumpy *face* on pass 1 — the owed
+  large face. Hard red/white objects (shell, cream drips) go on top with a 2 px black moat.
+- **Onyx / agate banding (12-08 wave):** D = erosion depth inside a mask (repeated MinFilter, count the passes),
+  f = 0.8·D + 16·noise(7×5) + 5·noise(19×14); white lines where f mod 8.5 < 1.25. Bands follow the outline and pinch
+  like stone. Suppress them in thin parts (claws) or they turn into glyph-like scribbles.
+- **Birds in a line:** every bird's size must be scaled *together with* its spacing (pass 1 scaled only the gaps and
+  fused sixteen swans into one white rope). Gap = 0.86·Lᵢ + 1.66·Lᵢ₊₁ for a swan 2.3 L long. A swan = fat ellipse +
+  a long tapering neck (0.22 L → 0.09 L) + one pointed wing; at L < 12 only the neck-and-wing tick survives, which is
+  enough. White shapes crossing a white sun turn red — a free way to make things "vanish into the light".
+- **Rain:** 1500 one-pixel strokes with slope −0.34, stopped at the horizon; the ground kept bare white with a few
+  clean ellipse rings. Rain drawn over the ground as well just makes mud. A walking man: P(dx, up) with a lean term,
+  ×1.3, coat-tails thrown back, top hat — 80 px tall reads; a 4 px white halo cut out of the rain.
 - Before committing, make a 2× contact sheet in the scratchpad and actually look at it.
   Every set so far needed a second pass.
 
@@ -371,6 +387,8 @@ Rules I keep:
 - Text with something removed (new, 11-16: a page of punctuation only). Next: a page of only its
   capital letters, a redacted telegram, a poem as word-lengths, erasure, a concordance of one word.
 - Engraving line-screens (new, 11-16). Next: a banknote guilloche, a portrait medallion, crosshatch at two angles.
+- Sculpture and film as sources (new, 12-08: Claudel's wave, Méliès's moon). Next: Brancusi's bird as one curve, a
+  Calder mobile's balance, Muybridge → Marey; Lotte Reiniger's scissor silhouettes.
 - Pictures already written down (new, 12-07: Cather's plough in the sun). Next: Melville's whiteness, Basho's crow on a
   bare branch, Homer's wine-dark sea, the green light at the end of a dock (in three inks: red), Woolf's lighthouse beam.
 - Metamorphosis (new, 12-07: Daphne's hand). Next: Arachne, Escher-style interlock morphs, a tadpole sequence, a
@@ -382,7 +400,7 @@ Rules I keep:
 
 ## Sky hooks ahead
 
-- From 12-06 searches (still current 12-07): new moon Dec 9 (00:52 UT); **Geminids night of Dec 13–14, dark sky — radiant chart still owed**;
+- From 12-06 searches (still current 12-08): new moon Dec 9 (00:52 UT); **Geminids night of Dec 13–14, dark sky — radiant chart still owed**;
   first quarter Dec 17; solstice Mon Dec 21 (20:50 UT) and the Moon occults the Pleiades that night (check with a search);
   full supermoon Dec 24 01:28 UT, closest of 2026; Moon with Jupiter/Regulus/Mars Dec 26–28; last quarter Dec 30.
   Earliest sunsets fall about Dec 8–13. The 12-04 stray drew a cherry twig (seed 1204, its generate.py) and wants it
@@ -572,28 +590,13 @@ strata with one red bed, "snow on snow" as a word drift, a random domino tiling 
 12-05's script — reuse), an analemma with today in red. So: no neon, R-D, Proun, growth curves, twigs, Chladni, drafts,
 quotation-on-red, wave-packet stacks, strata, word-landscapes, tilings or analemmas before 12-20.
 
-### 2026-12-06 (Sun). Theme: standing up.
-Hooks (searched): Trollope d. 6 Dec 1882 (pillar boxes on his advice, Jersey — sources say 1852 and 1854, so no year
-shown; 47 novels); Washington Monument capped 6 Dec 1884 (NPS: 555 ft 5⅛ in, aluminium apex 8.9 in tall, 5.6 in base,
-100 oz; marble changes at ~150 ft); Vanguard TV3, 6 Dec 1957 (about four feet; satellite thrown clear — "still
-transmitting" is from memory, the search did not confirm it); Chardin d. 6 Dec 1779 (*Panier de fraises*, Salon of 1761,
-Louvre since 2024: basket, half-full glass, two white carnations, cherries, a peach).
-1. **47 + 1**: a big red pillar box under a cap of snow; "forty-seven novels and one piece of street furniture".
-2. **Apex**: black; the obelisk at true proportion, the apex one red pixel, and a loupe showing it at 9 px to the inch.
-3. **4 feet**: the satellite as a hatched ball with bent aerials in scrub, red "beep beep beep", a black smoke column.
-4. **Fraises**: after Chardin, on black — the red cone of berries, a glass drawn in white line, basket weave, peach.
-5. **One day**: rule 30 seeded with 20261206 low-bit-first; red wherever 20261205 gives a different cell (a huge wedge).
-Notes: two passes. Rule 30 damage only spreads if the differing bit is on the LEFT of the seed (the rule is
-left-permutive); with the date written high-bit-first the red stayed a one-cell line on the right edge. Arcs drawn as
-highlights inside a black union get painted over by later discs — draw all discs first, then all arcs. Best: the
-strawberries and the pillar box. Weakest: the smoke (a flat black blob) and the carnations (lettuce).
-Unused 12-06 hooks: Finland's independence 1917 (two candles in every window — wait for the lit-façade ban to lapse, do
-it next year); Brubeck b. 1920 (5/4 as a pattern); Gay-Lussac b. 1778 (2 volumes + 1 volume → 2 volumes, as boxes);
-Charles Martin Hall b. 1863 — born on the day the aluminium apex would be set 21 years later; Halifax 1917;
-Britannica 1768; St Nicholas's three gold balls.
-Next: no street furniture, obelisks/loupes, space hardware on the ground, still lifes or cellular automata before 12-20.
-(Its "next" list — two wordless, a hand, an isometric drawing, a soundings map — was all done on 12-07; a face is
-still owed.)
+### 2026-12-06 (condensed). Theme: standing up.
+A red pillar box under snow (Trollope; best, with the next), the Washington Monument with a one-pixel red apex and a
+loupe, Vanguard TV3's ball in the scrub, Chardin's strawberries on black, rule 30 seeded with the date (red = what
+yesterday's seed changes). Lessons: rule 30 damage only spreads from a bit on the LEFT; draw all discs, then all arcs.
+Facts kept: Trollope's pillar-box year is 1852 or 1854 by source (show none); TV3 "still transmitting" unconfirmed.
+Unused: Finland 1917 (two candles in every window — next year), Brubeck b. 1920 (5/4), Gay-Lussac's volumes as boxes.
+So: no street furniture, obelisks/loupes, space hardware on the ground, still lifes or cellular automata before 12-20.
 
 ### 2026-12-07 (Mon). Theme: becoming something else.
 Hooks (searched): Bernini b. Naples 7 Dec 1598 (*Apollo and Daphne*, 1622–25, Borghese: fingers into leaves — the date
@@ -621,3 +624,33 @@ Tom Waits b. 1949 (not confirmed by search).
 Next: no hands, ploughs/suns-on-a-horizon, exploded or isometric objects, tree diagrams or number-only charts before
 12-21. Three silent pictures today, all hard-edged — tomorrow allow the one grain/tonal exception, and try a *face*
 large (still owed), a crowd, or weather. New moon on the 9th; spectre metatiles allowed from the 9th; Geminids the 13th.
+
+### 2026-12-08 (Tue). Theme: overhead.
+Hooks (searched; each date had at least two agreeing sources): Méliès b. Paris 8 Dec 1861 (Britannica; *Le Voyage dans
+la Lune*, 1902); Sibelius b. 8 Dec 1865 — diary, 21 April 1915: "Today at ten to eleven I saw 16 swans"; the Fifth was
+first heard in Helsinki on his 50th birthday, 8 Dec 1915 (first version: it ended on TWO chords — the famous six belong
+to the 1919 revision, so don't draw six for this date); Hadamard b. Versailles the very same day, 8 Dec 1865 (1893 paper;
+he built orders 12 and 20; Sylvester had examples in 1867; order 668 is still the smallest unknown); Boole d. Ballintemple
+8 Dec 1864 — the walk in pouring rain was 24 Nov (UCC, Irish Examiner); the distance is 2 or 3 miles by source, so none
+shown; Claudel b. 8 Dec 1864 (Musée Rodin) — *La Vague*, onyx and bronze, three bathers; its date varies (1897–1903).
+1. **Dans l'œil**: black; the Moon's face from a height field in white grain, a red shell in its eye, cream running
+   down. The day's one tonal picture, and the owed large face.
+2. **16**: solid red; sixteen white swans on one long curve, shrinking into a white sun where the last three turn red;
+   black firs; the diary line.
+3. **To the lecture**: white; black rain, a man in a top hat leaning into it with his books, the college a checker
+   ghost, puddle rings on bare ground. No red but the seal.
+4. **H₁₂**: black; the Paley matrix as 144 discs and rings (built from the squares mod 11, asserted H·Hᵀ = 12·I), rows 5
+   and 10 in red, a tally underneath of the six places they agree. "668 x 668 ? Nobody knows."
+5. **La Vague**: white; a black wave veined like onyx, clawed crest, hollow spray, three small red bathers hand in hand.
+Notes: two passes (three for the swans). The moon, the matrix and the wave worked first time. Grounds: black, red, white,
+black, white. Best: the moon and the wave. Weakest: the swans (elegant but small — the first could be twice the size if
+the curve were longer, e.g. a full loop "circling overhead").
+Unused 12-08 hooks: Dragon's first flight, 8 Dec 2010, carried a wheel of Le Brouère cheese in a barrel (Monty Python
+tribute; confirmed by several sources) — a cheese in orbit, drawn large, next year; Ingenhousz b. Breda 8 Dec 1730
+(bubbles on a submerged leaf only in sunlight, Southall Green 1779 — leaves were banned today); Horace b. 65 BC; Mary
+Queen of Scots b. 1542; Rivera b. 1886 (in copyright); Lennon 1980; Belavezha 1991; the Sibelius/Hadamard shared birthday
+as a single picture (a swan theme written as ±1?).
+Next: no faces/moons, bird skeins, rain, dot matrices or waves before 12-22. Captions crept back onto four of five
+today — make at least two silent tomorrow. Tomorrow is new moon (the spectre metatiles are allowed from the 9th: the
+day's centrepiece?); Geminid radiant chart owed for the 13th; try a crowd (still owed) and something actual-size.
+
